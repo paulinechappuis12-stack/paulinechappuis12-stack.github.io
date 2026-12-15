@@ -1,0 +1,136 @@
+/* Page d'accueil */
+
+/* Bandeau d'ouverture : grands mots, un seul aplat jaune, superposition réservée ici */
+.hero{position:relative;max-width:var(--max);margin:0 auto;min-height:calc(100vh - 88px);min-height:calc(100svh - 88px);
+  padding:0 var(--pad) 56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:20px}
+.hero .visu{position:absolute;inset:0;pointer-events:none}
+.hero .aplat{position:absolute;right:0;top:3%;width:46%;height:72%;background:var(--jaune);z-index:0}
+.hero .photo{position:absolute;right:calc(var(--pad) + 4%);top:12%;width:27%;aspect-ratio:3/4;z-index:2}
+.hero .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.hero .point{position:absolute;width:clamp(56px,7vw,110px);aspect-ratio:1;border-radius:50%;background:var(--noir);
+  left:calc(-1 * clamp(28px,3.5vw,55px));bottom:calc(-1 * clamp(28px,3.5vw,55px));z-index:3}   /* angle inférieur gauche de la photo */
+.hero h1{grid-column:1 / -1;grid-row:1;position:relative;font-size:clamp(48px,11.6vw,196px);line-height:.88;letter-spacing:-.04em;margin:clamp(8px,2vw,28px) 0 40px}
+.hero h1 .l1{display:block;position:relative;z-index:1}                     /* passe derrière la photo */
+.hero h1 .l2{display:block;position:relative;z-index:4;padding-left:9%}     /* passe devant */
+.hero h1 .l3{display:block;font-size:.22em;letter-spacing:-.01em;line-height:1.2;margin-top:.8em;max-width:15em;position:relative;z-index:4}
+.hero .bas{grid-column:1 / span 5;grid-row:3;align-self:end;position:relative;z-index:4}
+.hero .tag{margin-bottom:18px}
+.hero .intro-txt{max-width:29em;margin-bottom:26px;color:var(--txt-doux)}
+.hero .sig{grid-column:9 / -1;grid-row:3;align-self:end;justify-self:end;font-size:15px;position:relative;z-index:4}
+@media (max-width:960px){
+  .hero{display:block;min-height:auto;padding-bottom:40px}
+  .hero h1{font-size:clamp(46px,15vw,96px);margin:8px 0 0}
+  .hero h1 .l2{padding-left:0}
+  .hero h1 .l3{font-size:clamp(20px,5.6vw,28px);max-width:none;margin-top:22px}
+  .hero .visu{position:relative;height:min(104vw,520px);margin:28px calc(-1 * var(--pad)) 0}
+  .hero .aplat{top:8%;width:64%;height:76%}
+  .hero .photo{top:0;right:calc(var(--pad) + 16%);width:48%}
+  .hero .point{left:-28px;bottom:-28px;width:56px}
+  .hero .bas{margin-top:32px}
+  .hero .sig{display:block;margin-top:28px}
+}
+
+/* Vous prenez déjà la parole */
+.s-deja .h2{grid-column:1 / span 8;margin-bottom:clamp(40px,5vw,72px)}
+.s-deja .lead{grid-column:1 / span 4}
+.s-deja .txt{grid-column:7 / span 5}
+@media (max-width:960px){
+  .s-deja .h2{grid-column:1 / -1}
+  .s-deja .lead,.s-deja .txt{grid-column:1 / -1}
+  .s-deja .txt{margin-top:28px}
+}
+
+/* Une parole plus claire : photo grande et décalée */
+.s-claire{align-items:center;padding-top:0}
+.s-claire .photo-g{grid-column:1 / span 5;margin-left:calc(-1 * var(--pad))}
+.s-claire .photo-g img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.s-claire .col{grid-column:7 / span 6}
+.s-claire .h2{margin-bottom:36px}
+.s-claire .phrase{margin-top:44px;font-size:clamp(22px,2vw,30px);line-height:1.25;letter-spacing:-.015em}
+@media (max-width:960px){
+  .s-claire .photo-g{grid-column:1 / span 10;margin-bottom:48px}
+  .s-claire .col{grid-column:1 / -1}
+}
+
+/* Accompagnements */
+.s-offres{padding-top:clamp(40px,6vw,90px)}
+.s-offres .h2{max-width:13em;position:relative;z-index:1;margin-bottom:clamp(48px,6vw,90px)}
+.aplat-offres{position:absolute;right:var(--pad);top:clamp(20px,3vw,50px);width:clamp(110px,15vw,210px);aspect-ratio:1;background:var(--jaune)}
+.aplat-offres span{position:absolute;left:-28px;top:-28px;width:56px;aspect-ratio:1;border-radius:50%;background:var(--noir)}
+.offres{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:2px solid var(--noir)}
+.offre{padding:36px 40px 8px 0;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.offre+.offre{border-left:2px solid var(--noir);padding-left:40px}
+.offre h3{font-size:clamp(24px,2.2vw,34px);line-height:1.1;letter-spacing:-.02em}
+.offre .lien{margin-top:auto}
+@media (max-width:860px){
+  .aplat-offres{width:110px;top:-20px}
+  .s-offres .h2{padding-right:120px}
+  .offres{grid-template-columns:1fr}
+  .offre{padding-right:0}
+  .offre+.offre{border-left:0;border-top:2px solid var(--noir);padding-left:0;margin-top:28px}
+}
+
+/* Qui suis-je */
+.s-qui{align-items:end}
+.s-qui .col{grid-column:1 / span 5;padding-bottom:20px}
+.s-qui .h2{margin-bottom:32px}
+.s-qui .txt{margin-bottom:32px}
+.s-qui .photo-q{grid-column:8 / span 4;position:relative}
+.s-qui .photo-q img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
+@media (max-width:960px){
+  .s-qui .col{grid-column:1 / -1}
+  .s-qui .photo-q{grid-column:4 / -1;margin-top:48px}
+}
+
+/* Ils en parlent (section sombre) */
+.s-avis .section{padding-block:clamp(80px,10vw,150px)}
+.avis-tete{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(40px,5vw,64px)}
+.fleches{display:flex;gap:10px}
+.fleches button{width:52px;height:52px;border-radius:50%;border:1.5px solid #F4F1EC;background:none;color:#F4F1EC;font-size:20px;cursor:pointer;transition:background .2s,color .2s}
+.fleches button:hover:not(:disabled){background:var(--jaune);border-color:var(--jaune);color:var(--noir)}
+.fleches button:disabled{opacity:.3;cursor:default}
+.piste{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * 28px) / 3);column-gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;align-items:start;padding-bottom:4px}
+.piste::-webkit-scrollbar{display:none}
+.piste:focus-visible{outline:2px solid var(--jaune);outline-offset:8px}
+@media (max-width:1100px){.piste{grid-auto-columns:calc((100% - 28px) / 2)}}
+@media (max-width:700px){.piste{grid-auto-columns:88%;column-gap:16px}}
+.carte{scroll-snap-align:start;border-top:2px solid #F4F1EC;padding-top:28px;display:flex;flex-direction:column}
+.carte .texte{font-size:18px;line-height:1.6;color:#F4F1EC;max-height:calc(1.6em * 9);overflow:hidden;position:relative}
+.carte .texte p+p{margin-top:.6em}
+.carte .texte ul{margin:.4em 0 .6em 1.1em;list-style:disc}
+.carte .texte::before{content:"«";display:block;font-family:var(--wide);font-stretch:125%;color:var(--jaune);font-size:44px;line-height:1;margin-bottom:6px}
+.carte:not(.ouverte):not(.courte) .texte::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.2em;background:linear-gradient(rgba(17,17,17,0),var(--noir))}
+.carte.ouverte .texte{max-height:none}
+.carte.ouverte .texte::after{display:none}
+.carte .suite{align-self:flex-start;margin-top:14px;background:none;border:0;border-bottom:1.5px solid var(--jaune);color:#F4F1EC;font:inherit;font-size:15px;cursor:pointer;padding:2px 0}
+.carte .suite[hidden]{display:none}
+.carte figcaption{margin-top:24px;font-size:15px;color:var(--sombre-txt)}
+.carte figcaption strong{display:block;color:#F4F1EC;font-weight:500;font-size:16px}
+.ronds-nav{display:flex;gap:12px;margin-top:48px;flex-wrap:wrap}
+.ronds-nav button{width:16px;height:16px;border-radius:50%;border:0;background:#4a4845;cursor:pointer;padding:0}
+.ronds-nav button[aria-current="true"]{background:var(--jaune)}
+.ronds-nav button:hover{background:#8a8780}
+.ronds-nav button[aria-current="true"]:hover{background:var(--jaune)}
+
+
+
+#contact{scroll-margin-top:24px}
+
+/* Grand rond jaune coupé par le bord gauche, qui dépasse au-dessus de la 2e photo, avec le point noir */
+.s-claire{isolation:isolate}
+.s-claire .photo-g{position:relative;--d:clamp(180px,24vw,360px)}
+.s-claire .photo-g::before{content:"";position:absolute;z-index:-1;width:var(--d);aspect-ratio:1;border-radius:50%;background:var(--jaune);
+  left:calc(var(--d) * -.35);top:calc(var(--d) * -.55);clip-path:inset(0 0 0 35%)}
+.s-claire .photo-g::after{content:"";position:absolute;z-index:-1;width:calc(var(--d) * .14);aspect-ratio:1;border-radius:50%;background:var(--noir);
+  left:calc(var(--d) * (.50 - .07));top:calc(var(--d) * (-.40 - .07))}
+
+/* Les deux offres : titres, textes et liens alignés ligne à ligne, même si un titre passe sur deux lignes */
+@supports (grid-template-rows:subgrid){
+  .offres{grid-template-rows:auto auto auto}
+  .offre{display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:20px}
+  .offre .lien{align-self:end;justify-self:start}
+}
+@media (max-width:960px){
+  .s-claire .photo-g{margin-top:calc(var(--d) * .62)}
+}

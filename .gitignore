@@ -1,0 +1,18 @@
+# Fichiers de travail, jamais publiés (le dépôt est public)
+*.docx
+/Photos/
+BRIO logo 2.jpeg
+Logo BRIO (1).jpeg
+_directions/
+.claude/serve.rb
+.claude/convert.html
+.claude/launch.json
+.claude/settings.local.json
+.DS_Store
+Capture d’écran*.png
+temoignages.md
+.claude/build-page.sh
+.claude/*
+!.claude/commands/
+~$*
+assets/logo/*.jpg
