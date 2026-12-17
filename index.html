@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/assets/css/accueil.css">
 <script>
   document.documentElement.classList.add("js");
-  try { if (/[?&]intro/.test(location.search)) document.documentElement.classList.add("intro-on"); else if (!localStorage.getItem("brio-intro-vue") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro-on"); } catch (e) {}
+  try { if (/[?&]intro/.test(location.search)) document.documentElement.classList.add("intro-on"); else if (!sessionStorage.getItem("brio-intro-vue") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro-on"); } catch (e) {}
 </script>
 <script src="/assets/js/site.js" defer></script>
 </head>
@@ -61,11 +61,12 @@
     </h1>
     <div class="visu">
       <div class="aplat" aria-hidden="true"></div>
-      <div class="photo"><img src="/assets/photos/pauline-308b-1000.webp" srcset="/assets/photos/pauline-308b-1000.webp 1000w, /assets/photos/pauline-308b-2000.webp 2000w" sizes="(max-width:960px) 50vw, 27vw" alt="Pauline Chappuis, assise sur un tabouret, les bras ouverts sous une volée de livres" width="1000" height="1500" fetchpriority="high"><span class="point" aria-hidden="true"></span></div>
+      <div class="photo"><img src="/assets/photos/pauline-308b-1000.webp" srcset="/assets/photos/pauline-308b-1000.webp 1000w, /assets/photos/pauline-308b-2000.webp 2000w" sizes="(max-width:960px) 50vw, 27vw" alt="Pauline Chappuis, assise sur un tabouret, les bras ouverts sous une volée de livres" width="1000" height="1500" fetchpriority="high"></div>
+      <span class="point" aria-hidden="true"></span>
     </div>
     <div class="bas">
       <p class="intro-txt">Vous avez des idées, des convictions et des responsabilités, mais encore faut-il pouvoir les exprimer pleinement. Je vous accompagne pour développer une prise de parole qui vous ressemble : plus claire, plus structurée et plus impactante.</p>
-      <a class="btn" href="/#contact">Réserver mon appel découverte gratuit</a>
+      <a class="btn" href="https://calendly.com/pauline-chappuis/rencontre-30-min" target="_blank" rel="noopener">Réserver mon appel découverte gratuit</a>
     </div>
   </section>
 
@@ -74,7 +75,7 @@
     <h2 class="wide h2 reveal">Vous prenez déjà la parole quotidiennement, mais vous avez l’impression qu’elle pourrait être mieux <mark>entendue</mark> ?</h2>
     <p class="lead reveal">Réunions, présentations, discussions délicates, prises de position, échanges avec une équipe ou un client… La parole fait partie de votre quotidien professionnel.</p>
     <div class="txt doux reveal">
-      <p>Vous savez exactement ce que vous voulez dire, mais votre message ne passe pas toujours comme vous le souhaitez. Vous aimeriez être plus clair, convaincre avec davantage d’aisance, affirmer votre point de vue ou simplement vous sentir plus à votre place lorsque vous vous exprimez.</p>
+      <p>Vous savez exactement ce que vous voulez dire, mais votre message ne passe pas toujours comme vous le souhaitez. Vous aimeriez être plus clair, convaincre avec davantage d’aisance, affirmer votre point de vue ou simplement vous sentir plus à l’aise lorsque vous vous exprimez.</p>
       <p>Il ne s’agit pas de devenir quelqu’un d’autre, ni d’adopter une façon de parler qui ne vous correspond pas. Il s’agit de mieux comprendre ce qui fait votre force et de développer <strong>votre manière unique de prendre la parole.</strong></p>
     </div>
   </section>
@@ -85,7 +86,7 @@
       <img src="/assets/photos/pauline-276-1000.webp" srcset="/assets/photos/pauline-276-1000.webp 1000w, /assets/photos/pauline-276-2000.webp 2000w" sizes="(max-width:960px) 80vw, 40vw" alt="Pauline Chappuis, l’index posé sur les lèvres" width="1000" height="1499" loading="lazy">
     </figure>
     <div class="col reveal">
-      <h2 class="wide h2">Une parole <mark>plus claire</mark>. Un impact <mark>plus juste</mark>.</h2>
+      <h2 class="wide h2 deux-lignes"><span>Une parole <mark>plus&nbsp;claire</mark>.</span> <span>Un impact <mark>plus&nbsp;juste</mark>.</span></h2>
       <div class="txt doux">
         <p>À mon sens, bien prendre la parole ne consiste pas seulement à maîtriser des techniques. C’est aussi savoir écouter, comprendre à qui l’on s’adresse et donner à son message la forme qui lui permettra d’être entendu.</p>
         <p>Je pars de votre personnalité, de vos habitudes et de vos points forts. Nous travaillons votre structure, votre voix et votre posture pour que vous puissiez vous exprimer avec plus de clarté et d’assurance, sans perdre ce qui vous rend singulier.</p>
@@ -101,7 +102,7 @@
     <div class="offres">
       <article class="offre reveal">
         <h3 class="wide">Coaching individuel</h3>
-        <p class="doux">Vous souhaitez gagner en impact, mieux défendre vos idées, prendre votre place ou être plus à l’aise notamment dans vos échanges professionnels ? Je vous accompagne dans la durée pour faire évoluer votre communication orale à partir de vos besoins et de votre manière d’être.</p>
+        <p class="doux">Vous souhaitez gagner en impact, mieux défendre vos idées, prendre votre place ou être plus à l’aise, notamment dans vos échanges professionnels ? Je vous accompagne dans la durée pour faire évoluer votre communication orale à partir de vos besoins et de votre manière d’être.</p>
         <a class="lien" href="/coaching-prise-de-parole/">Découvrir l’accompagnement individuel</a>
       </article>
       <article class="offre reveal">
@@ -136,31 +137,6 @@
       <div class="slider" role="region" aria-roledescription="carrousel" aria-label="Témoignages">
         <div class="piste" tabindex="0">
           <figure class="carte">
-            <blockquote class="texte"><p>Pauline m'a inspiré confiance dès notre première rencontre. J'ai tout de suite aimé l'énergie qu'elle dégageait. Elle m'a accompagnée sur plusieurs séances pour préparer une prise de parole et j'ai énormément appris à ses côtés. Elle m'a aidée à gagner en confiance, à oser, tout en me donnant une structure, un cadre, des conseils pratiques pour améliorer rapidement mes prises de paroles en public. Je la recommande sans hesitation.</p></blockquote>
-            <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
-            <figcaption><strong>Maureen Bernard</strong>photographe</figcaption>
-          </figure>
-          <figure class="carte">
-            <blockquote class="texte"><p>Et si le problème n’était pas notre façon de parler… mais notre difficulté à prendre notre place?</p><p>C’est ce que j’ai découvert avec Pauline. Elle ne se contente pas de travailler les techniques oratoires : elle va chercher ce qui nous bloque en profondeur, avec bienveillance, énergie et des feedbacks toujours justes et constructifs.</p><p>Merci Pauline, je la recommande vivement à celles et ceux qui veulent travailler leur prise de parole autrement.</p></blockquote>
-            <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
-            <figcaption><strong>Dominique Kaufmann</strong>coordinateur des manifestations et responsable de projets à la Ville de Delémont</figcaption>
-          </figure>
-          <figure class="carte">
-            <blockquote class="texte"><p>Tout était présent en moi, encore fallait-il ouvrir les portes. Encore fallait-il oser rayonner. Je me sens maintenant bien avec moi-même dans mes prises de parole, et c'est grâce à l'accompagnement sur mesure de Pauline.</p></blockquote>
-            <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
-            <figcaption><strong>Paolo Bruno Cattoni</strong>entrepreneur diplômé</figcaption>
-          </figure>
-          <figure class="carte">
-            <blockquote class="texte"><p>Il y a des formations qui nous permettent d’acquérir de nouvelles compétences.</p><p>Et il y a des coachings qui nous font vibrer intérieurement, et nous invitent à oser et à nous affirmer.</p><p>Avec Pauline, c’est sur ces deux chemins que je me suis aventurée ces derniers mois, non sans trébucher, mais avec ténacité, pour aller explorer des espaces en dehors de ma zone de confort, tout en me sentant pleinement en confiance dans le cadre encourageant et bienveillant qu’elle a su créer.</p><p>Au fil des trois séances individuelles, j’ai cheminé vers le lâcher-prise. Je me suis essayée à habiter le silence, sans chercher à le combler, et à incarner davantage ma prise de parole, en apprivoisant ma vulnérabilité, pour transformer cette faille en atout dans mon élocution.</p><p>La séance collective a été un moment fort de connexion, de partage, de désarroi aussi parfois, mais surtout de soutien et de complicité à travers ce que nous étions en train d’expérimenter ensemble.</p><p>Au-delà de l’accompagnement dont j’ai bénéficié avec Pauline, j’ai surtout eu la chance de vivre une aventure humaine, très enrichissante. Merci Pauline ! Merci de créer des espaces dans lesquels on peut se recentrer, s’autoriser à oser… et même à s’en amuser. Merci aussi pour cet “empowerment”, ce n’était que le début du cheminement</p></blockquote>
-            <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
-            <figcaption><strong>Camille Dutot</strong>Health Economics, Market Access</figcaption>
-          </figure>
-          <figure class="carte">
-            <blockquote class="texte"><p>Pauline, c’est plus qu’une formation en prise de parole, c’est un moment de partage, de remise en question, de rire, de réflexion. Un grand merci à elle pour cette expérience !</p></blockquote>
-            <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
-            <figcaption><strong>Laurent Crevoisier</strong>responsable régional Syna Jura, secrétaire central chez Syna, le syndicat</figcaption>
-          </figure>
-          <figure class="carte">
             <blockquote class="texte"><p>Pauline c'est un éclat de rire qui est à la hauteur de ses compétences !</p><p>Une personne dynamique qui a le mot juste et avec qui il est agréable de relever les challenges.</p><p>Je te souhaite encore bonne route et ce fût un réel plaisir d'avoir pu croiser la tienne.</p><p>Yannick</p></blockquote>
             <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
             <figcaption><strong>Yannick Meyer</strong>CEO chez Hockey Club Ajoie</figcaption>
@@ -168,12 +144,47 @@
           <figure class="carte">
             <blockquote class="texte"><p>J’ai connu Pauline à l’école obligatoire, et là déjà, c’était une personne avec une énergie hors du commun.</p><p>Cela faisait quelques temps que j’hésitais à me relancer dans une formation, dans le domaine de la communication en public. Mes doutes se trouvaient dans le fait de répéter des éléments théoriques que j’avais déjà vus auparavant dans mes différentes formations.</p><p>Mes doutes ont rapidement été levés!</p><p>Grâce à Pauline et à sa formation « orateur en lumière », je me suis dépassé, j’ai appris énormément, on était dans le concret, dans le mouvement!</p><p>Grâce aux premiers cours en privé, à sa sensibilité et son empathie sans faille, elle sait rapidement mettre le doigt sur les points importants à travailler.</p><p>Elle est connectée à 100% avec nous, dans le seul et unique but de développer ou mettre en lumière nos compétences de communication qui sommeillent au plus profond de nous.</p><p>Pauline sait rassembler les gens. Dans son dernier bloc, travaille en groupe, on participe tout simplement à une éruption de compétences, de partage, d’émotions, qui jaillit de cette journée avec les différents participants à la formation.</p><p>En résumé, je vous recommande vivement la formation « orateur en lumière » de Pauline Chappuis:</p><ul><li>du concret</li><li>personnalisée</li><li>de la compétence</li><li>de l’humanité</li><li>de l’empathie</li><li>des outils solides</li><li>des techniques à mettre en pratique rapidement</li><li>du partage</li><li>de la confidentialité</li><li>de la confiance</li><li>un engagement sans faille</li><li>des feed-back</li></ul><p>Merci Pauline, vivement le module 2 et la suite de ta formation!</p></blockquote>
             <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
-            <figcaption><strong>Ricardo Couche</strong>directeur adjoint</figcaption>
+            <figcaption><strong>Ricardo Couche</strong>Directeur adjoint de G. Cuenat SA</figcaption>
+          </figure>
+          <figure class="carte">
+            <blockquote class="texte"><p>Pauline m'a inspiré confiance dès notre première rencontre. J'ai tout de suite aimé l'énergie qu'elle dégageait. Elle m'a accompagnée sur plusieurs séances pour préparer une prise de parole et j'ai énormément appris à ses côtés. Elle m'a aidée à gagner en confiance, à oser, tout en me donnant une structure, un cadre, des conseils pratiques pour améliorer rapidement mes prises de paroles en public. Je la recommande sans hesitation.</p></blockquote>
+            <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
+            <figcaption><strong>Maureen Flieller</strong>Photographe portraitiste et coach marketing</figcaption>
+          </figure>
+          <figure class="carte">
+            <blockquote class="texte"><p>Et si le problème n’était pas notre façon de parler… mais notre difficulté à prendre notre place?</p><p>C’est ce que j’ai découvert avec Pauline. Elle ne se contente pas de travailler les techniques oratoires : elle va chercher ce qui nous bloque en profondeur, avec bienveillance, énergie et des feedbacks toujours justes et constructifs.</p><p>Merci Pauline, je la recommande vivement à celles et ceux qui veulent travailler leur prise de parole autrement.</p></blockquote>
+            <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
+            <figcaption><strong>Dominique Kaufmann</strong>Coordinateur des manifestations et responsable de projets à la Ville de Delémont</figcaption>
+          </figure>
+          <figure class="carte">
+            <blockquote class="texte"><p>Tout était présent en moi, encore fallait-il ouvrir les portes. Encore fallait-il oser rayonner. Je me sens maintenant bien avec moi-même dans mes prises de parole, et c'est grâce à l'accompagnement sur mesure de Pauline.</p></blockquote>
+            <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
+            <figcaption><strong>Paolo Bruno Cattoni</strong>Entrepreneur diplômé</figcaption>
+          </figure>
+          <figure class="carte">
+            <blockquote class="texte"><p>Il y a des formations qui nous permettent d’acquérir de nouvelles compétences.</p><p>Et il y a des coachings qui nous font vibrer intérieurement, et nous invitent à oser et à nous affirmer.</p><p>Avec Pauline, c’est sur ces deux chemins que je me suis aventurée ces derniers mois, non sans trébucher, mais avec ténacité, pour aller explorer des espaces en dehors de ma zone de confort, tout en me sentant pleinement en confiance dans le cadre encourageant et bienveillant qu’elle a su créer.</p><p>Au fil des trois séances individuelles, j’ai cheminé vers le lâcher-prise. Je me suis essayée à habiter le silence, sans chercher à le combler, et à incarner davantage ma prise de parole, en apprivoisant ma vulnérabilité, pour transformer cette faille en atout dans mon élocution.</p><p>La séance collective a été un moment fort de connexion, de partage, de désarroi aussi parfois, mais surtout de soutien et de complicité à travers ce que nous étions en train d’expérimenter ensemble.</p><p>Au-delà de l’accompagnement dont j’ai bénéficié avec Pauline, j’ai surtout eu la chance de vivre une aventure humaine, très enrichissante. Merci Pauline ! Merci de créer des espaces dans lesquels on peut se recentrer, s’autoriser à oser… et même à s’en amuser. Merci aussi pour cet “empowerment”, ce n’était que le début du cheminement</p></blockquote>
+            <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
+            <figcaption><strong>Camille Dutot</strong>Health Economics, Policy and Reimbursement chez Medtronic</figcaption>
+          </figure>
+          <figure class="carte">
+            <blockquote class="texte"><p>Pauline, c’est plus qu’une formation en prise de parole, c’est un moment de partage, de remise en question, de rire, de réflexion. Un grand merci à elle pour cette expérience !</p></blockquote>
+            <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
+            <figcaption><strong>Laurent Crevoisier</strong>Responsable régional Syna Jura, secrétaire central chez Syna, le syndicat</figcaption>
           </figure>
           <figure class="carte">
             <blockquote class="texte"><p>J'ai sollicité Pauline pour gagner en assurance lors de mes présentations et entretiens de vente.</p><p>Je lui ai accordé ma confiance sans hésiter dès notre premier échange, et c'est la meilleure décision que j'aie faite. Pauline respire la bonté, la joie de vivre, la générosité et elle sait s'adapter à chaque profil qu'elle rencontre. Elle challenge et met rapidement le doigt sur ce qui coince, tout en bienveillance. J'ai énormément progressé, et pas seulement dans que je visais initialement : la formation nous élève à bien des niveaux !</p></blockquote>
             <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
-            <figcaption><strong>Eve Schaller</strong>stratégie marketing et innovation</figcaption>
+            <figcaption><strong>Eve Schaller</strong>Fondatrice de l’Agence Curcuma - Marketing</figcaption>
+          </figure>
+          <figure class="carte">
+            <blockquote class="texte"><p>Avec Pauline, la prise de parole change de dimension.</p><p>Elle aide à sortir de la peur pour s’ancrer dans une parole juste, habitée et confiante.</p><p>Orateur en lumière permet de prendre sa place, d’occuper l’espace avec sincérité, tout en apportant des outils concrets et une vraie maîtrise technique.</p><p>Un accompagnement humain, clair et puissant que je recommande sans hésiter.</p></blockquote>
+            <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
+            <figcaption><strong>Johann Aeschlimann</strong>Chef de projet, Ingénieur Méthode et responsable d’équipe chez ICUBE SA</figcaption>
+          </figure>
+          <figure class="carte">
+            <blockquote class="texte"><p>J’ai suivi une formation en prise de parole avec Pauline, composé de plusieurs séances individuelles puis d’un cours en groupe, dans un cadre personnel.</p><p>Cet accompagnement m’a permis de gagner en confiance à l’oral, d’avoir plus d’impact dans ma manière de m’exprimer et de réduire nettement le stress lors des prises de parole.</p><p>Pauline est une personne très compétente, à l’écoute, et qui accompagne réellement dans le processus, avec beaucoup de justesse et de bienveillance. Je la recommande sans hésitation à toute personne souhaitant travailler sa prise de parole de manière sérieuse et humaine.</p></blockquote>
+            <button class="suite" type="button" aria-expanded="false">Lire la suite</button>
+            <figcaption><strong>Evan Widmer</strong>Technical Product Developer, Nestlé Nespresso SA</figcaption>
           </figure>
         </div>
         <div class="points ronds-nav"></div>
@@ -187,8 +198,8 @@
     <div class="bloc-jaune reveal">
       <h2 class="wide h2">On en parle directement ?</h2>
       <p>Vous vous demandez si un accompagnement en prise de parole pourrait vous être utile ? Je vous propose un premier échange gratuit de 20 à 30 minutes pour faire le point sur vos besoins et voir si ma manière de travailler vous correspond.</p>
-      <a class="btn" href="/#contact">Réserver mon appel découverte gratuit</a>
-      <p class="tel">Ou appelez-moi directement au <a href="tel:+41798914886">079 891 48 86</a>.</p>
+      <a class="btn" href="https://calendly.com/pauline-chappuis/rencontre-30-min" target="_blank" rel="noopener">Réserver mon appel découverte gratuit</a>
+      <p class="tel">Ou appelez-moi directement au <a href="tel:+41798914886">+41&nbsp;79&nbsp;891&nbsp;48&nbsp;86</a>.</p>
     </div>
     <span class="point-noir" aria-hidden="true"></span>
   </section>
@@ -203,11 +214,12 @@
     <div class="infos">
       <p>Pauline Chappuis<br>Coaching et formation en prise de parole</p>
       <p>Nidau / Suisse romande</p>
+      <p><a href="mailto:chappuis@parleravecbrio.ch">chappuis@parleravecbrio.ch</a></p>
     </div>
     <ul class="liens">
       <li><a href="https://www.linkedin.com/in/pauline-chappuis-7a11b395/" rel="noopener">LinkedIn</a></li>
-      <li><a href="/mentions-legales/">Mentions légales</a></li>
-      <li><a href="/mentions-legales/#protection-des-donnees">Politique de confidentialité</a></li>
+      <li><a href="/mentions-legales/">Mentions légales et politique de confidentialité</a></li>
+      <li>Crédit photos&nbsp;: <a href="https://www.maureenflieller.com/" rel="noopener">Maureen&nbsp;Flieller&nbsp;Studio</a> et <a href="https://camillewehrli.wixsite.com/portfolio" rel="noopener">Camille&nbsp;Wehrli</a></li>
     </ul>
     <p class="bas">© 2026 BRIO, Pauline Chappuis</p>
   </div>

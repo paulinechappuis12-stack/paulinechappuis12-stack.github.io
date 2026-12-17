@@ -16,3 +16,11 @@ temoignages.md
 !.claude/commands/
 ~$*
 assets/logo/*.jpg
+
+# Police GT Walsheim (licence payante, test local uniquement : ne jamais publier)
+/GT Walsheim copie/
+
+# Photos originales posées à la racine (jamais publiées)
+/*.jpg
+/*.jpeg
+/*.JPG

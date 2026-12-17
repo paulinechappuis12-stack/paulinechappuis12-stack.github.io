@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /* Pages intérieures (direction C). Pas de superposition ici : tout reste lisible. */
 
 /* En-tête de page : grand titre asymétrique, photo décalée sur l'aplat jaune */
@@ -35,6 +36,10 @@
 .liste-ronds li::before{content:"";position:absolute;left:0;top:calc(16px + .42em);width:12px;height:12px;border-radius:50%;background:var(--noir)}
 .sombre .liste-ronds li{border-color:rgba(244,241,236,.2)}
 .sombre .liste-ronds li::before{background:#F4F1EC}
+/* Au survol de la souris, la puce devient jaune (comme le point des liens) */
+.liste-ronds li::before{transition:transform .2s,background .2s,box-shadow .2s}
+.liste-ronds li:hover::before{background:var(--jaune);box-shadow:0 0 0 1px var(--noir);transform:scale(1.35)}
+.sombre .liste-ronds li:hover::before{background:var(--jaune);box-shadow:none}
 .note{font-size:17px;color:var(--txt-doux)}
 
 /* Trois dimensions */
@@ -56,6 +61,7 @@
 @media (max-width:960px){
   .avec-photo figure,.avec-photo.inverse figure{grid-column:1 / span 9;grid-row:auto;margin:0 0 44px calc(-1 * var(--pad))}
   .avec-photo .col,.avec-photo.inverse .col{grid-column:1 / -1;grid-row:auto}
+  .avec-photo.inverse figure{grid-column:2 / span 10;margin:0 0 44px}
 }
 
 /* Section sombre */
@@ -97,6 +103,8 @@
 .juridique{max-width:46em}
 .juridique h2{font-size:clamp(22px,2vw,28px);letter-spacing:-.015em;margin:56px 0 14px}
 .juridique h2:first-child{margin-top:0}
+.juridique h3{font-size:20px;letter-spacing:-.01em;margin:32px 0 10px}
+.juridique h2 + h3{margin-top:18px}
 .juridique p,.juridique li{color:var(--txt-doux)}
 .juridique p+p,.juridique ul{margin-top:12px}
 .juridique ul{list-style:disc;padding-left:1.2em}
@@ -125,6 +133,7 @@ figure.disque::before{content:"";position:absolute;z-index:-1;width:var(--d);asp
   left:calc(var(--d) * -.35);top:calc(var(--d) * -.55);clip-path:inset(0 0 0 35%)}
 figure.disque::after{content:"";position:absolute;z-index:-1;width:calc(var(--d) * .14);aspect-ratio:1;border-radius:50%;background:var(--noir);
   left:calc(var(--d) * (.50 - .07));top:calc(var(--d) * (-.40 - .07))}
+.sombre + .section figure.disque{margin-top:calc(var(--d) * .4)}   /* sous une zone noire : le disque et le point restent sur le fond clair */
 @media (max-width:960px){figure.disque{margin-top:calc(var(--d) * .62)}}
 
 /* Rond jaune coupé par le bord gauche, au-dessus d'un titre, avec le point noir */
@@ -133,4 +142,8 @@ figure.disque::after{content:"";position:absolute;z-index:-1;width:calc(var(--d)
 .titre-disque::before{content:"";position:absolute;z-index:-1;width:var(--d);aspect-ratio:1;border-radius:50%;background:var(--jaune);
   left:calc(-1 * var(--pad) - var(--d) * .35);top:calc(var(--d) * -.78)}
 .titre-disque::after{content:"";position:absolute;z-index:-1;width:calc(var(--d) * .14);aspect-ratio:1;border-radius:50%;background:var(--noir);
-  left:calc(-1 * var(--pad) + var(--d) * (.50 - .07));top:calc(var(--d) * (-.63 - .07))}
+  left:calc(max(-1 * var(--pad) + var(--d) * .063, -1 * var(--pad) + var(--d) * .07 + 10px) - var(--d) * .07);top:calc(var(--d) * (.212 - .07))}   /* point noir posé en bas du disque, vers le paragraphe */
+@media (max-width:600px){.titre-disque::after{left:calc(-1 * var(--pad) + var(--d) * (.62 - .07));top:calc(var(--d) * (-.11 - .07))}}   /* téléphone : pas de place à gauche du titre, le point reste au bord du disque */
+
+/* Logo BR!O à la place du mot BRIO dans un titre */
+.logo-titre{display:inline-block;height:.86em;width:auto;vertical-align:-.12em;margin-right:.04em}

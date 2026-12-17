@@ -34,20 +34,28 @@ Pauline n'est pas développeuse : lui parler en français simple, sans jargon, a
 - On évite : le rouge, les dégradés (sauf le léger fond gris), les icônes génériques, les images de banque d'images.
 
 ## État au 15 décembre 2026
-Les 5 pages sont construites (accueil, coaching, entreprises, à propos, mentions légales). La page Contact a été supprimée à la demande de Pauline : « Contact » dans le menu et tous les boutons d’appel renvoient à la section « On en parle directement ? » de l’accueil (`/#contact`). **Pas encore en ligne : Pauline dira quand le site est finalisé.** Ne rien publier avant.
+Les 5 pages sont construites (accueil, coaching, entreprises, à propos, mentions légales). La page Contact a été supprimée à la demande de Pauline : « Contact » dans le menu et tous les boutons d’appel renvoient à la section « On en parle directement ? » de l’accueil (`/#contact`). **En ligne depuis le 15.12.2026** : https://paulinechappuis12-stack.github.io (dépôt public `paulinechappuis12-stack/paulinechappuis12-stack.github.io`, branche `main`, GitHub Pages). Toute mise en ligne passe par `/publier`, avec l’accord explicite de Pauline.
 
 En attente de Pauline :
 - E-mail professionnel (à ajouter dans la section `#contact` de l’accueil, en pied de page et dans les mentions légales).
-- Lien Calendly (remplacer les liens `/contact/` des boutons « Réserver mon appel découverte gratuit », ajouter la ligne Calendly du bandeau).
+- Lien Calendly (remplacer les liens `/#contact` des boutons « Réserver mon appel découverte gratuit », ajouter la ligne Calendly du bandeau).
 - Nom de domaine (ou « pas encore »).
 - Textes complets des témoignages de Johann Aeschlimann et Evan Widmer (voir `temoignages.md`) ; accord sur la correction des coquilles.
-- Relecture des mentions légales (premier jet) et crédit photo éventuel.
+- Fichiers de Pauline pour les mentions légales et la politique de confidentialité (le premier jet est en ligne en attendant).
+- Mesure des visites : Pauline a choisi **Google Analytics** (nombre de visiteurs), plus Search Console au lancement. Pas de « noindex » (choix de Pauline). Adapter la politique de confidentialité et prévoir l’information sur les cookies.
+- Reste à faire avant le lancement officiel : pages mentions légales et politique de confidentialité (fichiers de Pauline), relecture globale des textes, vérification SEO complète.
 
-Avant la mise en ligne :
-- Polices : hébergées localement dans `assets/fonts/` (fait le 15.12.2026), mentions légales adaptées.
-- Ajouter `sitemap.xml`, `robots.txt`, `404.html`, l'image de partage Open Graph (URL absolue) une fois l'adresse connue.
-- Puis la partie GitHub : compte de Pauline (guidage écran par écran), `gh auth login`, dépôt public `<identifiant>.github.io`, GitHub Pages, et la commande `/publier`.
-- Ajouter ici comment brancher un nom de domaine.
+Mise en ligne (faite le 15.12.2026) :
+- Polices hébergées dans `assets/fonts/`, `sitemap.xml`, `robots.txt`, `404.html`, image de partage `assets/og-brio.jpg` (URL absolue), `_config.yml` exclut CLAUDE.md du site.
+- Commits signés avec l’adresse anonyme GitHub `369442760+paulinechappuis12-stack@users.noreply.github.com` (ne jamais utiliser l’e-mail personnel de Pauline).
+- Sur ce Mac, `core.fsmonitor` est désactivé dans le dépôt (il bloquait git).
+
+## Nom de domaine : www.parleravecbrio.ch (géré chez Infomaniak)
+À brancher seulement quand Pauline dira que le site est prêt à être publié officiellement. Ce jour-là : brancher le domaine, retirer le « noindex » des pages, puis guider Search Console.
+1. Domaine déjà acheté chez Infomaniak.
+2. Chez le registraire, zone DNS : quatre enregistrements A vers 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153, et un CNAME `www` vers `paulinechappuis12-stack.github.io`.
+3. Sur GitHub : Settings > Pages > Custom domain (ou fichier `CNAME` à la racine), puis cocher « Enforce HTTPS » une fois le certificat prêt.
+4. Remplacer `https://paulinechappuis12-stack.github.io` par le nouveau domaine dans les balises `og:url`, `og:image`, `canonical` des 5 pages, dans `sitemap.xml`, `robots.txt` et `.claude/build-page.sh`.
 
 Outils : `.claude/build-page.sh` assemble une page intérieure (en-tête + contenu + pied de page). En cas de modification de l'en-tête ou du pied de page, mettre à jour les 5 pages.
 

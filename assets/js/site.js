@@ -13,6 +13,21 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && document.documentElement.classList.contains("menu-ouvert")) btn.click();
     });
+    /* Un lien du menu (ex. Contact sur l'accueil) ferme le menu avant d'aller à la section */
+    document.querySelectorAll(".nav a").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (!document.documentElement.classList.contains("menu-ouvert")) return;
+        btn.click();
+        var url = new URL(a.href, location.href);
+        var cible = url.pathname === location.pathname && url.hash ? document.querySelector(url.hash) : null;
+        if (!cible) return;
+        e.preventDefault();
+        history.pushState(null, "", url.hash);
+        setTimeout(function () {
+          cible.scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: "start" });
+        }, 30);
+      });
+    });
   }
 
   /* Apparitions douces au défilement */
@@ -109,7 +124,7 @@
   var lent = /intro=lent/.test(location.search) ? 6 : 1;
   var RALENTI = 2500 / 1500;   /* durée réelle : 2,5 s (choix de Pauline), la chronologie ci-dessous reste en base 1500 */
   var fini = false, debut = null, DUREE = 1500;
-  try { localStorage.setItem("brio-intro-vue", "1"); } catch (e) {}
+  try { sessionStorage.setItem("brio-intro-vue", "1"); } catch (e) {}
 
   function terminer() {
     if (fini) return;
