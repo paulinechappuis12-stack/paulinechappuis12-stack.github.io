@@ -32,3 +32,9 @@ assets/logo/*.jpg
 
 # Visuels LinkedIn (jamais publiés)
 /LinkedIn/
+
+# Images de travail posées à la racine (jamais publiées)
+/*.png
+
+# Logos de travail (jamais publiés)
+/Logos BRIO/
