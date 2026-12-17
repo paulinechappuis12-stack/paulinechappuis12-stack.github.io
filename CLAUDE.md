@@ -34,7 +34,7 @@ Pauline n'est pas développeuse : lui parler en français simple, sans jargon, a
 - On évite : le rouge, les dégradés (sauf le léger fond gris), les icônes génériques, les images de banque d'images.
 
 ## État au 15 décembre 2026
-Les 5 pages sont construites (accueil, coaching, entreprises, à propos, mentions légales). La page Contact a été supprimée à la demande de Pauline : « Contact » dans le menu et tous les boutons d’appel renvoient à la section « On en parle directement ? » de l’accueil (`/#contact`). **En ligne depuis le 15.12.2026** : https://paulinechappuis12-stack.github.io (dépôt public `paulinechappuis12-stack/paulinechappuis12-stack.github.io`, branche `main`, GitHub Pages). Toute mise en ligne passe par `/publier`, avec l’accord explicite de Pauline.
+Les 5 pages sont construites (accueil, coaching, entreprises, à propos, mentions légales). La page Contact a été supprimée à la demande de Pauline : « Contact » dans le menu et tous les boutons d’appel renvoient à la section « On en parle directement ? » de l’accueil (`/#contact`). **En ligne depuis le 15.12.2026**, sur https://www.parleravecbrio.ch depuis le 17.12.2026 (domaine branché, fichier `CNAME` ; dépôt public `paulinechappuis12-stack/paulinechappuis12-stack.github.io`, branche `main`, GitHub Pages). Toute mise en ligne passe par `/publier`, avec l’accord explicite de Pauline.
 
 En attente de Pauline :
 - E-mail professionnel (à ajouter dans la section `#contact` de l’accueil, en pied de page et dans les mentions légales).
@@ -50,7 +50,7 @@ Mise en ligne (faite le 15.12.2026) :
 - Commits signés avec l’adresse anonyme GitHub `369442760+paulinechappuis12-stack@users.noreply.github.com` (ne jamais utiliser l’e-mail personnel de Pauline).
 - Sur ce Mac, `core.fsmonitor` est désactivé dans le dépôt (il bloquait git).
 
-## Nom de domaine : www.parleravecbrio.ch (géré chez Infomaniak)
+## Nom de domaine : www.parleravecbrio.ch (géré chez Infomaniak) : BRANCHÉ le 17.12.2026
 À brancher seulement quand Pauline dira que le site est prêt à être publié officiellement. Ce jour-là : brancher le domaine, retirer le « noindex » des pages, puis guider Search Console.
 1. Domaine déjà acheté chez Infomaniak.
 2. Chez le registraire, zone DNS : quatre enregistrements A vers 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153, et un CNAME `www` vers `paulinechappuis12-stack.github.io`.
