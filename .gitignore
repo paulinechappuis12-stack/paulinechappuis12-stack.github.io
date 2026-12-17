@@ -27,3 +27,5 @@ assets/logo/*.jpg
 
 # Témoignages en attente d’accord (ne pas publier)
 /temoignages-en-attente.html
+
+/Aide-memoire*
