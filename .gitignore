@@ -24,3 +24,6 @@ assets/logo/*.jpg
 /*.jpg
 /*.jpeg
 /*.JPG
+
+# Témoignages en attente d’accord (ne pas publier)
+/temoignages-en-attente.html
