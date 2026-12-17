@@ -29,3 +29,6 @@ assets/logo/*.jpg
 /temoignages-en-attente.html
 
 /Aide-memoire*
+
+# Visuels LinkedIn (jamais publiés)
+/LinkedIn/

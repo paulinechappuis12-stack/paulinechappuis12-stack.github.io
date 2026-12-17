@@ -15,7 +15,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:var(--gris-a);overscroll-behavior-y:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{font-family:var(--sans);font-size:18px;line-height:1.65;color:var(--noir);
   background:linear-gradient(180deg,var(--gris-a),var(--gris-b) 900px,var(--gris-b));
@@ -28,8 +28,8 @@ ul{list-style:none}
 .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 a:focus-visible,button:focus-visible{outline:2px solid var(--noir);outline-offset:4px}
 .sombre a:focus-visible,.sombre button:focus-visible{outline-color:var(--jaune)}
-.skip{position:absolute;left:12px;top:-60px;background:var(--noir);color:#fff;padding:10px 16px;z-index:100;text-decoration:none}
-.skip:focus{top:12px}
+.skip{position:absolute;left:12px;top:12px;background:var(--noir);color:#fff;padding:10px 16px;z-index:100;text-decoration:none;opacity:0;pointer-events:none;transform:translateY(-8px)}
+.skip:focus{opacity:1;pointer-events:auto;transform:none}
 
 /* Étiquettes */
 .tag{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
