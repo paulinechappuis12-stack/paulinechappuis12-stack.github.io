@@ -30,6 +30,22 @@
     });
   }
 
+  /* Bouton « Revenir en haut » : apparaît après un écran de défilement */
+  var haut = document.createElement("button");
+  haut.type = "button";
+  haut.className = "haut";
+  haut.setAttribute("aria-label", "Revenir en haut de la page");
+  haut.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
+  document.body.appendChild(haut);
+  haut.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduit ? "auto" : "smooth" });
+    var lien = document.querySelector(".logo");
+    if (lien) lien.focus({ preventScroll: true });
+  });
+  function majHaut() { haut.classList.toggle("visible", window.scrollY > window.innerHeight * 0.9); }
+  window.addEventListener("scroll", majHaut, { passive: true });
+  majHaut();
+
   /* Apparitions douces au défilement */
   var blocs = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduit) {
