@@ -146,4 +146,4 @@ figure.disque::after{content:"";position:absolute;z-index:-1;width:calc(var(--d)
 @media (max-width:600px){.titre-disque::after{left:calc(-1 * var(--pad) + var(--d) * (.62 - .07));top:calc(var(--d) * (-.11 - .07))}}   /* téléphone : pas de place à gauche du titre, le point reste au bord du disque */
 
 /* Logo BR!O à la place du mot BRIO dans un titre */
-.logo-titre{display:inline-block;height:.86em;width:auto;vertical-align:-.12em;margin-right:.04em}
+.logo-titre{display:block;height:.73em;width:auto;margin-bottom:.42em}

@@ -38,3 +38,7 @@ assets/logo/*.jpg
 
 # Logos de travail (jamais publiés)
 /Logos BRIO/
+
+# Factures et fichiers de police posés à la racine (jamais publiés)
+/*.pdf
+/*.zip
